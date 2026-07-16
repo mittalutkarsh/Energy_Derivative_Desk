@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3: Pricing Storable Commodities · The Desk Manual</title>
+<meta name="description" content="The cost-of-carry model, convenience yield, contango vs backwardation, and roll yield.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link active" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Foundations</div><div class="num">Section 3</div><h1>Pricing Storable Commodities</h1></div></header><article class="doc"><p>Energy futures for crude, products, NGLs, and natural gas sit in the classic cost-of-carry world. The idea is simple: if you can buy the commodity today, finance it, store it, and deliver it later, the no-arbitrage forward price should equal today’s spot price grown by the costs of carrying inventory (financing and storage) net of any benefit from holding inventory. In symbols:</p>
+<div class="formula"><span class="flabel">No-arbitrage forward price</span><span class="eq">F<sub>0</sub> = S<sub>0</sub> · e<sup>(r + u − y)·T</sup>  (continuous compounding)</span><span class="eq">F<sub>0</sub> = S<sub>0</sub> · (1 + r + u − y)<sup>T</sup>  (discrete compounding)</span><span class="note">The general form is the one applied in this section’s worked example; the manual states the discrete-compounding version explicitly.</span></div>
+<p>where S<sub>0</sub> is spot, r the financing rate, u the proportional storage/handling cost, y the convenience yield (the shadow value of having inventory on hand), and T time to delivery in years. Note that r, u, and y are all stated as continuously compounded.  For non-continuously compounded rates, you can use S<sub>0</sub>(1 + r + u – y)<sup>T</sup>.</p>
+<p>The convenience yield deserves a plain-English definition. Inventory confers flexibility: you can feed a refinery, meet a pipeline nomination, blend to spec, avoid stock-outs, or pounce on a short-lived arbitrage. When inventories are tight (low), that flexibility is precious and y would be high; when tanks are brimming, it is worth less and y is low. This single parameter explains why the same cost and rate environment can produce very different curve shapes: a high y pushes F<sub>0</sub> below spot (backwardation); a low y leaves F<sub>0</sub> above spot (contango).</p>
+<p>Contango and backwardation are not labels for bull and bear markets; they are descriptions of the <em>term structure</em>. A long futures position held and rolled forward earns or pays the roll yield implied by that structure. In backwardation, as the contract ages it tends to rise toward spot and the roll often earns carry; in contango, the opposite happens and the roll bleeds carry. That roll effect can dominate P&amp;L over multi-month horizons especially if the spot price meanders.</p>
+<p>Inventories anchor all of this. High, comfortable stocks typically pair with low convenience yield and contango because carrying an extra barrel adds little operational value; owners must be paid in the future price to store it. Low stocks and tight logistics flip the sign: the marginal barrel is valuable insurance, convenience yield is high, and the front of the curve tends to trade rich to deferred months (backwardation). The weekly EIA balances for crude, gasoline, distillate, propane, and the natural gas storage reports are therefore not just macro color; they are inputs to a term-structure model.</p>
+<p>In practice, the carry bounds are soft, not hard. Storage is finite and located at specific hubs; quality and location mismatches are real; cash and credit constraints limit arbitrage; and taxes, fees, and optionality (e.g., pipeline nomination windows, refinery turnarounds, hurricane season) all modulate the effective u and y. That is why you should treat (r + u – y) as a state variable that moves with both finance and physics.</p>
+<p><strong>Worked example: carry math, sensitivities, and roll</strong></p>
+<p>Assume WTI spot S<sub>0</sub>=$75 per barrel. Take annualized, continuously compounded r = 4% and an all-in storage/insurance/handling rate u = 3%.</p>
+<ol type="1">
+<li><p>Low inventory (high convenience yield). Suppose y = 10% and T = 0.5T (six months).<br />
+F<sub>0</sub> = 75⋅e<sup>(0.04 + 0.03 − 0.10)⋅0.5</sup> ≈ 75⋅e<sup>−0.015</sup> ≈ $73.88.<br />
+The curve is in backwardation: the six-month future is below spot.</p></li>
+<li><p>High inventory (low convenience yield). Suppose y = 1% with the same T.<br />
+F<sub>0</sub> = 75⋅e<sup>(0.04 + 0.03 −0.01)⋅0.5</sup> ≈ 75⋅e<sup>0.03</sup> ≈ $77.28.<br />
+Now we have contango: the six-month future is above spot.</p></li>
+<li><p>Implied convenience yield from observed prices. If the six-month future trades at $77.25 with S<sub>0</sub> = 75, then</p></li>
+</ol>
+<ul>
+<li><p><strong>Implied convenience yield</strong></p>
+<div class="formula"><span class="flabel">Implied convenience yield</span><span class="eq">y = r + u − (1/T) × ln(F₀/S₀)</span></div>
+<p>y = 0.04 + 0.03 − (1/0.5) × ln(77.25/75) ≈ 0.0109, or 1.09%.</p></li>
+</ul>
+<ol start="4" type="1">
+<li><p>Roll yield made tangible. Imagine you are long the front-month WTI and must roll to the next month each expiry. If the M1–M2 spread is −$0.25 per barrel (contango), rolling costs $0.25 per barrel. For a single 1,000-barrel contract that is $250 per roll; for 100 contracts, $25,000. If the curve stays in contango and you roll monthly for six months at roughly the same spread, that is about $1.50 per barrel in cumulative carry drag. Backwardation flips the sign and becomes a tailwind.</p></li>
+</ol>
+<p><strong>Practical implications</strong></p>
+<p>For hedgers, the key is that the futures price you lock and the cash flow you realize are linked by carry. A refiner long products and short crude is exposed to the processing spread and the carry of each leg; a producer short crude earns or pays roll depending on curve shape and roll timing. For relative-value traders, most ideas are statements about r + u − y: calendar spreads are views on storage economics; location spreads embed pipeline and marine logistics; quality spreads reflect refinery slate constraints. In all cases, your edge improves when you translate narratives about inventory tightness or ease into explicit assumptions for u and y, then ask whether today’s curve already reflects them.</p></article><nav class="pager"><a class="prev" href="section-02.html"><span class="dir">← Previous</span><span class="ttl">Contracts & microstructure</span></a><a class="next" href="section-04.html"><span class="dir">Next →</span><span class="ttl">Seasonality</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

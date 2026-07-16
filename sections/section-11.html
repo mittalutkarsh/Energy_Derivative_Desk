@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 11: Options on Futures · The Desk Manual</title>
+<meta name="description" content="Black-76, the Greeks for futures options, skew, and a worked straddle stress test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link active" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Toolkit</div><div class="num">Section 11</div><h1>Options on Futures</h1></div></header><article class="doc"><p>Options on futures behave a little differently from options on stocks, but the core ideas are the same: you are paying today for the right, not the obligation, to buy or sell a futures contract at a strike price on or before an expiry date. In U.S. energy markets, most exchange options are labeled American-style, meaning they can be exercised early into a futures position, yet traders almost always price and risk-manage them with the Black-76 model (a European-style formula). The reason is practical: early exercise almost never adds value for a futures option, so the European price is the right benchmark.</p>
+<p><em>Black-76 in plain language:</em></p>
+<p>Black-76 prices an option using five inputs: the futures price F, the strike K, time to expiry T in years, the implied volatility σ (an annualized percent), and a discount factor for interest rates DF = e<sup>−rT</sup>. </p>
+<p>For a call (the right to buy the future), the price is</p>
+<div class="formula"><span class="flabel">Black-76 — call on a future</span><span class="eq">C = DF × [F × N(d₁) − K × N(d₂)]</span><span class="eq">d₁ = [ln(F/K) + 0.5 × σ² × T] ÷ (σ × √T)</span><span class="eq">d₂ = d₁ − σ × √T</span><span class="note">where DF = e<sup>−rT</sup> and N(·) is the standard normal cumulative distribution function.</span></div>
+<p>Two useful takeaways:</p>
+<ol type="1">
+<li><p>For at-the-money (ATM) options, higher vol and more time both raise the price.</p></li>
+<li><p>Because the underlying is a future, not a spot, the discount factor DF appears out front. For short-dated energy options with today’s rates, DF is usually very close to 1.</p></li>
+</ol>
+<p>Energy exchanges list many options as American-style (you <em>may</em> exercise early into a futures position). In practice, early exercise almost never makes economic sense: you could replicate early exercise by just taking the futures position directly. Result: market makers quote and hedge off Black-76, and that’s what you should use unless you have a special delivery reason to exercise.</p>
+<p><em>Greeks for futures options:</em></p>
+<ul>
+<li><p><em>Delta</em> is sensitivity to the futures price, not spot. For a call, Δ ≈ DF∙N(d<sub>1</sub>)\Delta. A delta of 0.55 means the option gains about $0.55 per barrel if the future rises $1 today (before vol and time effects).</p></li>
+<li><p><em>Gamma</em> measures how fast delta changes when the future moves. Gamma is what makes long options benefit from big swings and short options suffer.</p></li>
+<li><p><em>Vega</em> is the option’s price sensitivity to implied vol. For Black-76, vega ≈ DF⋅F ϕ(d1).</p></li>
+<li><p><em>Theta</em> is time decay, the value you lose simply because the clock moved forward. Traders often think in per day theta.</p></li>
+</ul>
+<p><em>Skew and the term structure of vol:</em> Implied vol is not flat. It has a smile/skew across strikes and a term structure across expiries.</p>
+<ul>
+<li><p>In natural gas, winter months usually carry higher vol and often a call-side skew (the market fears price spikes from cold).</p></li>
+<li><p>In gasoline, summer and hurricane season can lift call-side skew and near-dated vol.</p></li>
+<li><p>In crude, skew is regime-dependent: upside call richness when supply shocks are top-of-mind; put richness in bearish cycles.</p></li>
+</ul>
+<p>Closer expiries generally have higher vol and react more to headlines; farther-out expiries are calmer. Mid-curve options (short-dated options on deferred futures) let you target a specific delivery month’s fundamentals without carrying months of time value (a June option on a December underlying saves 6 months of theta bleed).</p>
+<p><strong>Worked example: a simple Black-76 pricer and a straddle stress test</strong></p>
+<p>Assume a 3-month WTI option (1,000 bbl contract). Inputs:</p>
+<ul>
+<li><p>Futures F =$75</p></li>
+<li><p>Strike K = $75 (ATM)</p></li>
+<li><p>Time T = 0.25T (about 3 months)</p></li>
+<li><p>Implied vol σ = 35%</p></li>
+<li><p>Risk-free r = 4% → discount factor DF = e<sup>−0.04×0.25</sup> ≈ 0.9900</p></li>
+</ul>
+<p>Compute the Black-76 pieces:</p>
+<ul>
+<li><p>d<sub>1</sub> = [ln(F/K) + 0.5σ<sup>2</sup>T]/(σ) = 0.0875</p></li>
+<li><p>d<sub>2</sub> = −0.0875</p></li>
+</ul>
+<p>Prices and key risk (per barrel):</p>
+<ul>
+<li><p>Call C ≈ $5.177C and Put P ≈ $5.177P. The ATM straddle costs C + P ≈ $10.355C per barrel, or about $10,355 per 1-lot (1,000 bbl).</p></li>
+<li><p>Call delta Δ<sub>c</sub> ≈ 0.53, implying the same-strike put Δ<sub>p</sub> ≈ 0.47</p></li>
+<li><p>Vega ≈ 0.1475 per vol point (that is, a 1% vol change moves the option about $0.148/bbl, or $148 per 1-lot).</p></li>
+<li><p>Gamma ≈ 0.030 (rule-of-thumb: a $1 move changes delta by ~ 0.03).</p></li>
+<li><p>Theta is about −$0.028/bbl/day for the call at these inputs (roughly -$28/day per 1-lot). The straddle’s theta is roughly double in magnitude.</p></li>
+</ul>
+<p>Now stress the straddle (long 1 call + long 1 put), re-pricing with Black-76 under simple shocks. Numbers below are changes in straddle value relative to the initial $10.355/bbl:</p>
+<ul>
+<li><p>If futures drop to $70 and vol is unchanged at 35%, the straddle gains ~$0.42/bbl (about +$420 per 1-lot). If vol also falls to 25%, the straddle loses ~$2.14/bbl (about −$2,140). If vol rises to 45%, it gains ~$3.10/bbl (about +$3,100).</p></li>
+<li><p>If futures stay at $75, but vol shifts, the straddle changes by about −$2.95/bbl at 25% (−$2,950), 0 at 35% (baseline), and +$2.95/bbl at 45% (+$2,950).</p></li>
+<li><p>If futures rise to $80 with vol unchanged at 35%, the straddle gains ~$1.06/bbl (+$1,060). With vol at 25% it loses ~$1.71/bbl (−$1,710); with vol at 45% it gains ~$3.95/bbl (+$3,950).</p></li>
+</ul>
+<p>This small grid shows why a long straddle is a long-gamma, long-vega bet: it likes moves and it likes vol rising. If price doesn’t move and vol bleeds, theta will grind you down.</p>
+<p><strong>Delta-hedging a straddle</strong></p>
+<p>If you delta-hedge the straddle with futures, you’re trying to earn theta while paying for gamma only when the market actually moves. Your day’s P&amp;L (ignoring vega) is roughly:</p>
+<ul>
+<li><p>+ theta × time if the market is quiet,</p></li>
+<li><p>+ ½ × gamma × (price move)^2 on big swings (because you keep re-centering the hedge and “buy low, sell high”),</p></li>
+<li><p>± vega × vol change when implied vol shifts.</p></li>
+</ul>
+<p>In commodities that jump, winter gas, hurricane-season products, vol changes and gaps can dominate that tidy decomposition, so position size and re-hedge discipline matter more than in slow, continuous markets.</p>
+<p><em><strong>Putting it together:</strong></em></p>
+<p>Start by writing the plain-English thesis: “I think winter Henry Hub will be jumpy and skewed to the upside,” or “I think the WTI front-month will calm down once the delivery squeeze passes.” Then map the thesis to the surface:</p>
+<ul>
+<li><p>Choose expiry to match the window you actually care about.</p></li>
+<li><p>Choose strike to line up with how much move you need to get paid.</p></li>
+<li><p>Decide whether you want direction (buy calls/puts), vol (buy/sell straddles or strangles), or shape (use CSOs if your view is the curve, not flat price).</p></li>
+<li><p>Check the skew and term structure: are you paying up for risk that’s already in the price, or are you selling premium into an event you really should fear?</p></li>
+</ul>
+<p>If you keep the Black-76 picture in your head, price depends on F, K, T, σ, and DF, and you watch delta, gamma, vega, and theta at the trade level (per 1-lot, in dollars), you will know exactly why your option moved today and what risk you are carrying into tomorrow.</p></article><nav class="pager"><a class="prev" href="section-10.html"><span class="dir">← Previous</span><span class="ttl">Spreads & structures</span></a><a class="next" href="section-12.html"><span class="dir">Next →</span><span class="ttl">Strategy playbook</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

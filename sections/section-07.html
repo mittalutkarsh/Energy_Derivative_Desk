@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 7: Natural Gas: Henry Hub Futures, Options, and Regional Basis · The Desk Manual</title>
+<meta name="description" content="Henry Hub futures, the storage clock, winter premium, regional basis and CSOs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link active" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Markets</div><div class="num">Section 7</div><h1>Natural Gas: Henry Hub Futures, Options, and Regional Basis</h1></div></header><article class="doc"><p>Henry Hub (NG) is the U.S. benchmark for pipeline-delivered natural gas. Each futures contract is 10,000 MMBtu, quoted in $/MMBtu. The minimum tick is $0.001, which is $10 per contract. Options on NG are listed across many expiries and, for the standard monthlies, can be exercised into the corresponding futures; in practice, most traders just close or roll. Liquidity is deepest in the front twelve months and in the winter strip; calendar spreads like Jan–Apr, Nov–Mar, and month-to-month pairs are heavily traded, as are calendar-spread options (CSOs).</p>
+<p>Gas trades on a storage clock. The system fills caverns from spring through early autumn, then draws them down through winter. That simple calendar explains a lot of what you see: winter months usually price richer than shoulder months; winter options carry higher implied vol; and winter calendar spreads react violently to changes in the storage path and to weather models that move heating degree days. On top of the national balance sits the regional pipeline map. Constraints in and out of producing basins (Permian/Waha, Appalachia/Dominion South) or into demand centers (New England/Algonquin, SoCal Border) create basis markets that can behave nothing like Henry Hub.</p>
+<p>How traders usually express views falls into four buckets. For outright direction, trade the nearby future or use calls/puts when jump risk is high. For the curve, trade calendar spreads or CSOs when your idea is winter tightens versus shoulder or the opposite. For location, trade regional basis futures to bet on constraints easing or worsening. For event risk, use options where the premium is concentrated (winter calls, winter CSOs, basis options where listed).</p>
+<p><strong>Worked example 1: winter call-spread to express a bullish cold-risk view</strong></p>
+<p><em>Scenario:</em></p>
+<p>It is late September. Storage sits below the five-year average, early cold is showing in the model runs, and Jan implied vol is starting to firm. The Jan future is $3.50. You want upside if winter bites, but you do not want to pay for unlimited tails.</p>
+<p><em>Trade:</em></p>
+<p>Buy a Jan $3.60 call and sell a Jan $4.30 call. Choose strikes so the net premium is modest, say $0.05/MMBtu. One option controls 10,000 MMBtu; each 1¢ is $100 per option.</p>
+<p><em>Payoff at expiry (per contract):</em></p>
+<p>Above $3.60, the structure starts to pay; it caps at $0.70 when Jan settles at $4.30 or higher. Max gain is $0.70 − $0.05 = $0.65/MMBtu ($6,500). If Jan expires below $3.60, you lose the $0.05 premium ($500). The trade benefits from price rallies and, before expiry, from a reasonable rise in implied vol; the short upper strike keeps theta and vega in check.</p>
+<p><em>Risk notes:</em></p>
+<p>A warm winter crushes the value quickly. If you want less decay but still defined risk, replace the long call with a small strip of CSO calls on Jan–Apr (see example 2), which tie your payoff directly to winter tightness versus shoulder months rather than to flat price.</p>
+<p><strong>Worked example 2: curve view via futures vs CSO – long Jan–Apr </strong></p>
+<p><em>Scenario.</em></p>
+<p>You expect the winter premium to widen as injections undershoot. Jan–Apr is currently +$0.60. Your thesis is winter tightens versus April more than flat price rips.</p>
+<p><em>Version A (futures):</em></p>
+<p>Buy the Jan–Apr spread (long Jan, short Apr) as a single exchange spread at +$0.60. A 1¢ move is $100 per spread. If the spread reaches +$0.95, that is +35¢ or +$3,500 per spread. Carry matters: in backwardation a long spread has a tailwind. With 60 days between expiries, daily carry is roughly current spread ÷ days ≈ 60¢/60 ≈ 1¢/day; that tailwind helps while you wait. If forecasts warm and the spread sinks to +$0.30, you are down 30¢ and now carry may be neutral or a headwind.</p>
+<p><em>Version B (options on the spread):</em></p>
+<p>Buy a Jan–Apr CSO call struck at +$0.60. You now pay an upfront premium but your worst case is that premium. If weather whipsaws the spread intraday, you are not stopped out by ticks; if it collapses and never recovers, you lose only the premium. Use CSOs when the thesis is purely about storage/weather shaping the curve and you want bounded downside. Liquidity is best in front-pair CSOs and the Jan–Apr line.</p>
+<p><em>Which to choose:</em></p>
+<p>If you value carry and expect steady tightening, the future is cheaper and rewards you daily. If you fear headline swings or a one-and-done warm shift, the CSO is safer. Many traders split the view: smaller futures plus some CSOs.</p>
+<p><strong>Worked example 3: regional basis: Waha vs Henry Hub</strong></p>
+<p><em>Scenario:</em></p>
+<p>Permian gas is often discounted at Waha when production outruns pipeline takeaway. A new pipe is starting up and maintenance on an older line is ending. You think the Waha discount will shrink (basis tightens).</p>
+<p><em>Trade:</em></p>
+<p>Buy the Waha–Henry basis for a selected month (long Waha, short Henry). Suppose the screen shows −$0.80; you buy at −$0.80 with the idea it will move to −$0.40. Each 1¢ move is $100 per spread.</p>
+<p><em>P&amp;:.</em></p>
+<p>A 40¢ tightening is +$4,000 per spread. If constraints reappear and the basis blows out to −$1.20, that is −$4,000 per spread. Unlike calendar spreads, basis does not have a clean daily carry formula; marks tend to converge toward the pricing window used by the settlement index. Watch pipe nominations, outage notices, and local weather; that is what moves it.</p>
+<p><em>Risk and execution:</em></p>
+<p>Use the listed basis spread rather than legging two outrights; off-hours, implied depth can vanish. Size to regional vol: winter New England (Algonquin) or SoCal can swing multiples of Waha.</p>
+<p><em>Things to watch every week:</em></p>
+<p>Storage versus the five-year path for the nation and key regions; the pace of injections/withdrawals tells you whether winter premiums should expand or compress (Natgas storage is reported in the US every Thursday at 10:30 AM (https://ir.eia.gov/ngs/ngs.html). Model runs from ECMWF/GFS for HDD/CDD shifts; the Jan strip and Jan–Apr react within minutes when a big cold or warm change hits. LNG feedgas and export maintenance; Gulf Coast pulls can firm Henry Hub even when the rest of the country looks flush. Pipeline bulletins and maintenance; compressor outages and new capacity change regional basis. Implied vs realized vol; winter calls and winter CSOs often price in fear, decide if you are being paid enough to sell that premium or if you need to own it.</p>
+<p><em>Takeaway:</em></p>
+<p>Gas rewards traders who match instrument to thesis. Use futures when you want carry and have conviction on direction; use CSOs when your view is “curve, not flat price” and you want bounded downside; use basis futures when the story is a specific pipe or demand center. Always know whether carry is your tailwind or your leak, and respect the calendar: winter owns the optionality in this market.</p></article><nav class="pager"><a class="prev" href="section-06.html"><span class="dir">← Previous</span><span class="ttl">Refined products</span></a><a class="next" href="section-08.html"><span class="dir">Next →</span><span class="ttl">NGLs & biofuels</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

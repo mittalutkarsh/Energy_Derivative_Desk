@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 16: Case studies in energy markets · The Desk Manual</title>
+<meta name="description" content="Negative WTI, winter gas spikes, distillate tightness, RBOB blow-outs — and a P&L bridge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link active" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Reference</div><div class="num">Section 16</div><h1>Case studies in energy markets</h1></div></header><article class="doc"><p>Big moves teach faster than any textbook. Below are four episodes traders still talk about, what drove them, how the tape behaved, and the practical lessons for sizing, liquidity, basis, and curve risk. Then you’ll get a post-mortem template you can reuse to translate any move into a clear P&amp;L bridge.</p>
+<p><strong>WTI April 2020: negative settlement and the storage wall</strong></p>
+<p><em>What happened:</em><br />
+As lockdowns crushed demand, crude kept flowing. Cushing, the delivery point for WTI futures, filled rapidly. When storage and line space are scarce, owning nearby barrels becomes a liability, not an asset. On the April 2020 expiry day, longs who could not take delivery (funds, ETFs, retail) had to exit at any price. Sellers were limited and many physical firms were already full. Liquidity thinned to almost nothing just when everyone needed it. The May future settled below zero because the market was pricing the cost of unwanted barrels when there was nowhere to put them.</p>
+<p><em>How the screen behaved</em>:<br />
+Front-month calendars blew out; the front traded like an orphaned contract. TAS and settle flows amplified the move because many longs had to transact precisely at the close. Farther-out months stayed positive: the curve was signaling ‘we can store oil today only by paying someone to hold it; later we’re fine.’</p>
+<p><em>Takeaways for traders:</em><br />
+Know delivery rules and storage math, not just price charts. Roll early when warehousing risk is rising. Treat front-month outrights near delivery as a different product from the rest of the strip. If your thesis is about storage tightness, trade the curve (front vs. next) rather than flat price, and size small, gaps dominate continuous hedging near constraints.</p>
+<p><strong>Winter gas spikes: national balance vs. regional bottlenecks</strong></p>
+<p><em>What happened:</em><br />
+In severe cold snaps (2014 Polar Vortex; Feb 2021 Texas freeze), demand for gas and power jumps while wells, compressors, or plants fail. Pipeline capacity can’t expand on the day, so local prices at constrained hubs explode even if Henry Hub barely moves. Basis at Algonquin (New England) or SoCal has printed extreme numbers; power prices in those regions followed because gas sets marginal power.</p>
+<p><em>How the screen behaved:</em><br />
+Regional basis and power hubs separated from benchmarks. Winter CSOs (Jan–Apr) whipped around with each model update. Implied vol spiked hardest in the exact contracts tied to the event window; farther expiries moved much less.</p>
+<p><em>Takeaways for traders:</em><br />
+Weather risk is location-specific. If your idea is about constraints, own basis or hub risk, not national benchmarks. In the run-up, options (winter calls, CSOs) are the right vehicle; short premium into an approaching cold window is asking to be run over. After the event window closes, the term structure of vol usually mean-reverts first.</p>
+<p><strong>Distillate tightness (2022): when margins drive the show</strong></p>
+<p><em>What happened:</em><br />
+Global refining capacity was tight, Russian diesel flows were disrupted, and U.S. East-Coast inventories hit multi-decade lows. ULSD outran crude by a mile. The curve flipped into steep backwardation and stayed there; the roll itself became a P&amp;L engine.</p>
+<p><em>How the screen behaved:</em><br />
+ULSD cracks soared, front ULSD calendars firmed, and call skew stayed rich. You could make more from carry and curve than from flat price direction.</p>
+<p><em>Takeaways for traders:</em><br />
+When product supply is the bottleneck, trade processing and curve structures; don’t force a crude outright. In steep backwardation, long product spreads earn carry, size to that tailwind. Shorting the front against the back because it looks expensive is dangerous when inventories are scarce.</p>
+<p><strong>Refinery outages and RBOB blow-outs (e.g., hurricanes, major fires)</strong></p>
+<p><em>What happened:</em><br />
+When Gulf Coast plants or pipelines go down into driving season, nearby gasoline supply vanishes. RBOB jumps, front RBOB calendars tighten, and gasoline cracks widen even if crude falls on macro risk.</p>
+<p><em>How the screen behaved:</em><br />
+Front RBOB disconnected from crude; options in the front product month repriced first; later months and crude followed.</p>
+<p><em>Takeaways for traders:</em><br />
+Products trade their own microeconomy. If the risk is a refinery outage, express it in RBOB calendars and cracks, not CL outrights. Liquidity moves to the exact months that matter; work orders in the spread book and be ready to use blocks if the screen goes thin.</p>
+<p><strong>A reusable post-mortem template: bridge P&amp;L by factor</strong></p>
+<p>After any wild week, build a short ‘what paid and why’ bridge. The goal is to separate spot, basis, carry/curve, vol, and execution so you learn the right lesson.</p>
+<p><em>Step 1: Snapshot your exposures at the start</em><br />
+List each leg with its notional (barrels or MMBtu) and, for options, delta/vega/theta per contract. Note any calendar spreads (their notional is 1,000 bbl × the spread price).</p>
+<p><em>Step 2: Record market moves over the window</em><br />
+For each leg: change in the futures price.<br />
+For basis: change in the index minus the future (e.g., Jet–ULSD, Waha–Henry).<br />
+For curve: change in your calendar spreads and the carry you would have earned anyway.<br />
+For options: change in implied vol and days elapsed.</p>
+<p><em>Step 3: Attribute P&amp;L with simple math</em></p>
+<ul>
+<li><p>Spot move (per leg) = notional × Δfutures price.</p></li>
+<li><p>Basis move = hedged exposure × Δbasis.</p></li>
+<li><p>Curve/roll = notional × (Δspread) + carry drift (approx spread/remaining days × days held).</p></li>
+<li><p>Options mark = delta × Δfutures × notional + vega × Δvol × notional + theta × days × notional + any realized gamma-scalp P&amp;L you booked.</p></li>
+<li><p>Execution/friction = (fill − benchmark) × notional + fees.</p></li>
+<li><p>Residual should be small; if not, your inputs are missing something (usually timing or units).</p></li>
+</ul>
+<p><em>A tiny numeric example:</em></p>
+<p>Position: two 3:2:1 packages in the same month (RBOB +4, ULSD +2, WTI −6 contracts). No basis legs. Also, long 10 ULSD calls, each with delta 0.35, vega 0.09 $/bbl/vol-pt, theta −0.018 $/bbl/day.</p>
+<p>One-week market move: RBOB +$0.05/gal (= +$2.10/bbl), ULSD +$0.03/gal (= +$1.26/bbl), WTI +$1.00/bbl, ULSD implied vol +3 points, 5 days pass.</p>
+<p><em>Spot contribution (futures legs):</em></p>
+<ul>
+<li><p>RBOB: 4 × 1,000 × $2.10 = +$8,400</p></li>
+<li><p>ULSD: 2 × 1,000 × $1.26 = +$2,520</p></li>
+<li><p>WTI short: −6 × 1,000 × $1.00 = −$6,000<br />
+Spot subtotal = +$4,920</p></li>
+</ul>
+<p><em>Curve/carry:</em><br />
+Assume no explicit calendar spreads; carry ≈ 0.</p>
+<p><em>Options contribution (10 ULSD calls):</em></p>
+<ul>
+<li><p>Delta: 0.35 × $1.26 × 1,000 × 10 = +$4,410</p></li>
+<li><p>Vega: 0.09 × 0.03 × 1,000 × 10 = +$270</p></li>
+<li><p>Theta: −0.018 × 5 × 1,000 × 10 = −$900<br />
+Options subtotal = +$3,780</p></li>
+</ul>
+<p><em>Execution/friction:</em><br />
+Suppose your crack legs filled 1 tick worse than mid on average: −$0.01/bbl × (4 + 2 + 6) × 1,000 = −$120 (plus fees).</p>
+<p><em>P&amp;L bridge:</em><br />
+Spot:                    +$4,920</p>
+<p>Options:     +$3,780<br />
+Friction:        −$120</p>
+<p>= <strong>+$8,580</strong> for the week</p>
+<p>Now you can say what paid: products outperformed crude (spot), ULSD options helped on both delta and vega, and theta was a small drag. If you had also been long a front-month RBOB calendar spread that firmed 3¢, you’d add 3¢ × $10 × number of spreads to the bridge and you’d see clearly how much came from curve rather than flat price.</p>
+<p><em>Why this matters:</em><br />
+If you repeat this simple decomposition after big weeks, negative crude prints, winter gas spikes, distillate runs, refiner outages, you build a playbook of what actually drives your P&amp;L. That makes the next decision easier: double down on the factor that paid, or cut the piece that didn’t behave the way you thought.</p>
+<p><strong>Integrating Derivatives into Equity and Credit Research</strong><br />
+Reading 10-K/10-Q derivative footnotes, MD&amp;A hedging disclosures, and sensitivity tables; linking hedge books to valuation (earnings volatility, cash flow visibility, covenant headroom); red flags (basis mismatch, asymmetric collars).<br />
+Worked example: reconciling a producer’s hedge book to guidance and revising an equity model’s price deck/realizations.</p></article><nav class="pager"><a class="prev" href="section-15.html"><span class="dir">← Previous</span><span class="ttl">Execution & rolls</span></a><a class="next" href="appendix-a.html"><span class="dir">Next →</span><span class="ttl">Contract specifications</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

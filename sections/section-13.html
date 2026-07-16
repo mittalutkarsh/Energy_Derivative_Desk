@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 13: Hedging programs for corporates · The Desk Manual</title>
+<meta name="description" content="How producers, refiners, airlines and utilities design layered, rules-based hedge programs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link active" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Programs & risk</div><div class="num">Section 13</div><h1>Hedging programs for corporates</h1></div></header><article class="doc"><p>Even if you never hedge a gallon for a company, you trade in markets shaped by companies that do. Producers, refiners, airlines, truck fleets, utilities, and retailers all run programs that convert noisy commodity prices into steadier budgets. Those programs tend to buy and sell the same expiries, the same option structures, and the same spreads at the same times each year. If you understand how they’re designed, you can anticipate flow, read skew correctly, and spot when seasonal rules are likely to bite.</p>
+<p><em>What a corporate hedge is trying to accomplish</em>:<br />
+Three ideas drive almost every program:</p>
+<ol type="1">
+<li><p>Lock a budget rate or protect a margin for a defined horizon (often four quarters forward).</p></li>
+<li><p>Spread the decision over time (layering) so no single day makes or breaks the year.</p></li>
+<li><p>Keep risk inside board-approved guardrails: position limits; a maximum Value-at-Risk (VaR); stress-loss limits under bad scenarios; and clear stop-out or pause rules when markets gap.</p></li>
+</ol>
+<p>Instruments are chosen for practicality, not elegance. A natural-gas utility may hedge with Henry Hub futures even if city-gate basis is the true exposure; an airline often uses ULSD (heating oil) options as the proxy for jet fuel because that market is deeper. The gap between the true exposure and the hedge is basis risk, sometimes small, sometimes the whole story.</p>
+<p><em>Why traders care</em>:<br />
+Programs create predictable demand for certain expiries (e.g., winter gas), for specific options (call spreads and collars), and for calendar spreads around roll windows. They also create stickiness in skew: when buyers routinely lift upside into a season, call skew tends to stay rich unless fundamentals change. Knowing the calendar and the policy playbook helps you separate flow from information.</p>
+<p><strong>A worked example: a 12-month layered program for an airline (ULSD/RBOB proxies), and how to think about basis</strong></p>
+<p><em>Goal:</em><br />
+An airline wants to cap jet-fuel costs for the next year without overspending on premium. It burns roughly 120 million gallons per year, about 10 million gallons per month.</p>
+<p><em>Why ULSD and sometimes RBOB?</em><br />
+Jet fuel prices track the distillate pool more than gasoline, so ULSD is the primary price proxy. Some treasury teams blend a little gasoline exposure into the proxy in summer months to reflect broader product-margin swings and because RBOB options can be cheaper and more liquid. The only test that matters is historical tracking error: did the proxy reduce variance in all but the strangest years?</p>
+<p><em>Layering scheme (how much and when)</em>:<br />
+Pick a simple, mechanical cadence so execution isn’t a coin-flip:</p>
+<ul>
+<li><p>At 9 months before delivery: hedge 25% of expected burn.</p></li>
+<li><p>At 6 months: add 25% (now 50% covered).</p></li>
+<li><p>At 3 months: add 25% (now 75%).</p></li>
+<li><p>At 1 month: top up or trim back to a 50–75% target depending on inventories and cracks.</p></li>
+</ul>
+<p>The obvious question is why this cadence.  It is worth spending some time on.  That 9–6–3–1 cadence isn’t magic; it’s a way to shape the <em>effect</em> of the hedge on the company’s fuel bill and on execution risk.</p>
+<p>Here’s what it does, in plain terms.</p>
+<ol type="1">
+<li><p><em>It averages away timing risk.</em><br />
+If you hedge the whole year on one day, your realized fuel cost is hostage to that single print. Splitting the hedge into four equal slices means the entry-price error in any one slice only affects 25% of the program. Statistically, averaging four independent entries cuts timing variance by about a quarter (variance scales down roughly by 1/N, volatility scales down by 1/). In practice: fewer ‘we bought the high’ or ‘we missed the low’ years.</p></li>
+<li><p><em>It matches the information clock.</em><br />
+Nine months out, you know almost nothing about the delivery month, so you only lock 25%, buying inexpensive insurance against extreme upside while keeping 75% flexible. By six and three months, inventories, cracks, outage schedules, and seasonal patterns are visible. Adding another 25% at each step lets you incorporate that new information into the average hedge price instead of guessing early. The last adjustment one month out lets you align with what actually matters then (current cracks, local basis, near-term weather) when the signal is strongest.</p></li>
+<li><p><em>It balances protection and participation</em>.<br />
+Early slices cap catastrophic outcomes without committing the entire book. If prices fall, the unhedged portion participates. As delivery approaches, and budget certainty matters more, you raise coverage to 50–75%, narrowing the range of possible fuel outcomes for finance while still leaving some upside to lower prices.</p></li>
+<li><p><em>It lines up with liquidity and instrument choice.</em><br />
+Depth is better in the nearby to mid-curve months. The cadence lets you use mid-curve options or near-dated call spreads (less theta to carry) for the early layers, then switch to whatever is cheapest and cleanest as you get close (futures vs. options, outright vs. CSOs, adding basis swaps if needed). You’re not forced to buy a year of option time value on day one.</p></li>
+<li><p><em>It smooths carry, roll, and basis effects</em>.<br />
+By staggering entry, you don’t concentrate all your rolls in a single week, and you don’t lock all exposure to one crack/basis regime. The month-out top up or trim explicitly reacts to inventories and cracks: tighten coverage when stocks are low and margins firm; hold back when the market is loose.</p></li>
+<li><p><em>It plays nicely with governance.</em><br />
+Boards want simple rules that keep risk inside guardrails. A mechanical schedule is auditable, reduces discretion (and finger-pointing), and makes KPI reporting easy: you can show the evolving budget rate as a weighted average of the four layers and how much of the year is now protected.</p></li>
+</ol>
+<p>Net effect on the hedge: the company converts a wide, jumpy distribution of future fuel costs into a narrower band centered on a <em>time-averaged</em> price, with most of the narrowing occurring as delivery approaches and information improves. For traders, this is why you see recurring, predictable flow into certain expiries and structures at those horizons, the cadence is the footprint of that risk-management logic.</p>
+<p><em>Instruments</em>:<br />
+Most airlines prefer capped-cost structures over fixed-price futures so they keep some benefit if fuel falls.</p>
+<p><em>Primary leg (ULSD options)</em>:<br />
+For each monthly tranche, use a zero-to-low-premium call spread on ULSD:</p>
+<ul>
+<li><p>Buy an at-the-money call (the cap).</p></li>
+<li><p>Sell a higher-strike call to reduce cost.</p></li>
+</ul>
+<p>This limits pain if distillate rallies since the long call will gain as prices rise, while leaving downside open if fuel softens.</p>
+<p><em>Optional summer overlay (small RBOB piece)</em>:<br />
+In late winter for summer delivery, some programs add a small RBOB call spread (e.g., 10–20% of the ULSD notional) to capture gasoline-led product tightness that sometimes lifts jet as collateral damage. This is a proxy, not a core leg; size it small and only when historical tracking shows it helped.</p>
+<p><em>Sizing:</em><br />
+One ULSD contract = 42,000 gallons.<br />
+If March burn is 10,000,000 gallons and the 6-month layer targets 25%:</p>
+<ul>
+<li><p>Notional to hedge ≈ 2,500,000 gallons.</p></li>
+<li><p>Contracts ≈ 2,500,000/42,000 ≈ 60 contracts (round to screen liquidity).</p></li>
+</ul>
+<p>Run the same arithmetic at −9, −6, −3, and −1 months for each delivery month.</p>
+<p><em>What the program actually does to the market</em>:<br />
+These orders show up like clockwork: call-spread bids in front-to-mid ULSD expiries in late winter for summer delivery; another wave into late summer for Q4–Q1. If you see call skew firm while fundamentals look unchanged, program flow may be the reason.</p>
+<p><em>Basis risk:</em><br />
+The hedge is ULSD (and maybe a little RBOB). The exposure is jet fuel at specific airports or supply hubs. Two basis gaps matter:</p>
+<ol type="1">
+<li><p><em>Product basis:</em> Jet vs ULSD<br />
+Define a simple series: B₁ = Jet (NY Harbor) − ULSD (NY Harbor).<br />
+If the program never trades jet-specific instruments, B₁ is the tracking error.<br />
+Look at its average and volatility, especially in winter storms and during refinery outages. If B₁’s variance is large, the proxy may under- or over-hedge in stress.</p></li>
+<li><p><em>Location basis:</em> Jet at your airports vs NY Harbor<br />
+Define B₂ = Jet (your supply point) − Jet (NY Harbor).<br />
+Pipeline constraints, localized outages, and freight swing this leg.</p></li>
+</ol>
+<p>Two cheap improvements corporates often adopt (and traders should expect) are to:</p>
+<ul>
+<li><p>Add a small number of jet-basis swaps when available and liquid (long Jet vs short ULSD) to reduce B₁ variance.</p></li>
+<li><p>Use calendar-spread options (CSOs) on ULSD when the worry is winter tightens vs shoulder rather than flat-price risk; this cuts exposure to crude headlines and focuses the hedge on the curve.</p></li>
+</ul>
+<p><em>Governance:</em><br />
+Boards don’t sign off on views; they approve guardrails:</p>
+<ul>
+<li><p><em>Limits:</em> maximum notional per month/strip; maximum tenor.</p></li>
+<li><p><em>VaR:</em> how much the program can lose on a bad day with typical volatility.</p></li>
+<li><p><em>Stress:</em> what happens under ugly but plausible scenarios (e.g., 2008-style crack moves; 2021 Texas freeze).</p></li>
+<li><p><em>Stop-outs/pauses:</em> rules for standing down when markets gap and liquidity vanishes.</p></li>
+<li><p><em>Reporting:</em> show hedge ratio by month, average ceiling locked in, realized vs budget, and a simple chart of basis tracking error so everyone understands why the proxy sometimes misses.</p></li>
+</ul>
+<p><em>Putting numbers to the example (one month, one layer):</em><br />
+Assume September ULSD is $2.50/gal. The treasury desk prices a call spread: buy $2.55, sell $2.95. For a 25% layer (2.5 million gallons), that’s about 60 ULSD option combos. If September settles at $3.10, the spread pays roughly $0.40/gal on 2.5 million gallons ≈ $1.0 million (less spread premium paid), offsetting higher spot fuel. If it settles at $2.30, both options expire worthless and the airline benefits from cheaper fuel, exactly the behavior they want. Any RBOB overlay would be small (say 8 contracts) and only in summer months where it historically reduced tracking error.</p>
+<p><em>How a speculator would use this knowledge</em>:</p>
+<ul>
+<li><p>Expect ULSD call-spread demand in specific months; don’t over-interpret every uptick in call skew as new information.</p></li>
+<li><p>Watch the roll windows: programs tend to roll and top-up on a schedule, which can firm calendar spreads briefly.</p></li>
+<li><p>When basis blows out (e.g., a Northeast refinery outage), corporate hedges often lag, ULSD options move first. That lag can create short-lived relative-value opportunities in jet vs ULSD or in ULSD CSOs vs outright ULSD vol.</p></li>
+<li><p>Into known program windows, option sellers should trim size or demand better levels; buyers who front-run the flow can offload later into corporate bids.</p></li>
+</ul>
+<p><em>Bottom line</em>:<br />
+Corporate hedging is slow, rules-based, and seasonally predictable. It concentrates flow in particular expiries and structures, keeps certain skews stubbornly rich, and occasionally leaves footprints in calendar spreads. If you trade energy for P&amp;L, treat these programs as a background tide: know when and where it rises, and position to surf it, or at least don’t fight it unknowingly.</p></article><nav class="pager"><a class="prev" href="section-12.html"><span class="dir">← Previous</span><span class="ttl">Strategy playbook</span></a><a class="next" href="section-14.html"><span class="dir">Next →</span><span class="ttl">Risk & sizing</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

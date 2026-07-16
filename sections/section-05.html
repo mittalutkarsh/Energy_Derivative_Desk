@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5: Crude Oil Futures (WTI) and Options · The Desk Manual</title>
+<meta name="description" content="WTI mechanics, calendar spreads, Houston/Midland basis, Brent linkage and options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link active" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Markets</div><div class="num">Section 5</div><h1>Crude Oil Futures (WTI) and Options</h1></div></header><article class="doc"><p>WTI is the center of U.S. oil trading. The futures contract represents 1,000 barrels of light-sweet crude deliverable at Cushing, Oklahoma and is quoted in $/barrel. Delivery quality is tightly defined (light API, low sulfur), which is why Cushing stocks, pipeline flows, and storage costs so often explain the behavior of front-month prices and spreads. Most speculative risk lives in three places: the <strong>outright</strong> (flat price), the <strong>curve</strong> (calendar spreads), and <strong>location</strong> (basis between Cushing and coastal export hubs).</p>
+<h3 id="contract-mechanics"><strong>5.1 Contract mechanics</strong></h3>
+<p>Liquidity concentrates in the front six to twelve months, with extremely active calendar-spread books (M1–M2, M2–M3, butterflies). The futures are marked-to-market daily; options on WTI are exchange-listed and (for the standard monthlies) American-style, meaning they can be exercised into a futures position before expiration. In practice, speculators almost always trade out rather than exercise; the point that matters is how the options are quoted (by strike vs. futures, Black-76 greeks) and where liquidity sits (front months, then mid-curve expiries tied to deferred futures).</p>
+<h3 id="calendar-spreads-where-storage-economics-show-up"><strong>5.2 Calendar spreads: where storage economics show up</strong></h3>
+<p>The M1–M2 spread is the market’s real-time read on storage tightness at Cushing. In contango (nearby below next), the spread is negative; carry is being paid to hold barrels. In backwardation (nearby above next), the spread is positive, nearby barrels are scarce. As a trader you care about two things: the level (your directional view on tight vs. loose) and the carry embedded in the position as time passes. A long spread in backwardation has a tailwind; the same long spread in contango leaks P&amp;L unless fundamentals improve.</p>
+<h3 id="basis-markets-wti-houston-and-wti-midland"><strong>5.3 Basis markets: WTI Houston and WTI Midland</strong></h3>
+<p>Cushing is inland; most export barrels price on the Gulf Coast. To trade that differential directly, the market lists WTI Houston and WTI Midland futures (financially settled to benchmark price assessments). These are effectively location spreads: you’re long or short the value of a Cushing barrel relative to Houston dock or Permian-basin Midland. Pipeline outages, export economics versus Brent, and refinery runs on the Gulf Coast are the moving parts. If U.S. exports are ripping and Gulf docks are tight, Houston tends to richen versus Cushing; if Cushing inventories drain or inbound pipes slow, the Cushing hub can richen back.</p>
+<h3 id="linkages-to-global-benchmarks"><strong>5.4 Linkages to global benchmarks</strong></h3>
+<p>WTI is tethered to Brent through exports. When the Brent–WTI spread widens, U.S. light-sweet becomes cheap to the rest of the world and export flows increase, when the spread narrows, the pull eases. Macro shocks (OPEC+ policy, geopolitics), refinery outages, and heavy-light product margins all bleed into this cross-market. Many traders express views through Brent–WTI or WTI Houston–Brent spreads rather than an outright bet.</p>
+<h3 id="options-conventions-skew-and-where-liquidity-lives"><strong>5.5 Options: conventions, skew, and where liquidity lives</strong></h3>
+<p>Standard WTI options settle into futures and are quoted by strike in $/bbl. Implied volatility is highest in the front expiries and around known risk windows (OPEC meetings, hurricane season, storage squeezes). Crude options often show call-side richness (market fears upside supply shocks) in tight markets, and put-side richness during bear phases, skew is state-dependent. Liquidity is deepest in near-dated monthlies and popular weeklies; calendar-spread options (CSOs) on M1–M2 and other pairs also trade and are useful when your view is curve, not flat price.</p>
+<h3 id="common-trade-set-ups"><strong>5.6 Common trade set-ups</strong></h3>
+<p><em>Directional:</em> long/short the outright future; when vol is elevated or jump risk is high, prefer call spreads or put spreads.</p>
+<p><em>Curve:</em> long/short M1–M2; butterflies for shape (e.g., long M1–M2 vs. short M2–M3).</p>
+<p><em>Location</em>: long/short WTI Houston vs. Cushing; long/short Midland vs. Cushing.</p>
+<p><em>Cross-market</em>: Brent–WTI.</p>
+<p><em>Event/risk</em>: buy calls or call spreads into supply-risk windows; buy puts into macro-downside windows; trade CSOs when the story is storage and deliverability.</p>
+<p>You should be clear what you want exposure to.</p>
+<p>Are you speculating on the direction of price, the change in the shape of the curve irrespective of price direction, the basis between locations, the basis between two benchmarks, or specific event risks?  This will determine the type of exposure you need. </p>
+<p><strong>Worked example: expressing a bullish three-month view with limited premium</strong></p>
+<p>Suppose the 3-month WTI future is $75. You want upside exposure into a period with potential supply risk, but you don’t want to pay a large premium. Scale the illustration to 1,000,000 barrels (1,000 option contracts) to show economics; a trader would choose size far smaller.</p>
+<p>Structure (a trader’s “three-way”):</p>
+<ul>
+<li><p>Buy a $76 call (3-month).</p></li>
+<li><p>Sell a $84 call (same expiry) → caps upside, cuts premium.</p></li>
+<li><p>Sell a $68 put (same expiry) → helps finance; introduces downside tail risk.<br />
+Choose strikes so net premium ≈ zero at entry (actual quotes vary).</p></li>
+</ul>
+<p>Payoff at expiry (per barrel):</p>
+<p>Call spread pays between $0 and $8 (max at $84+).<br />
+Short $68 put loses ($68 − S<sub>T</sub><strong>)</strong> if the market settles below $68.<br />
+Total per-barrel payoff: <em>min(max(S<sub>T</sub></em> <em>− 76, 0), 8) − max(68 − S<sub>T</sub>, 0)</em>.</p>
+<p>Scenarios (per barrel; then ×1,000,000 for total):</p>
+<ul>
+<li><p>$90: +$8 → +$8,000,000.</p></li>
+<li><p>$82: +$6 → +$6,000,000.</p></li>
+<li><p>$75: ≈ $0 (ignoring small net premium) → ~$0.</p></li>
+<li><p>$65: −$3 → −$3,000,000.</p></li>
+<li><p>$50: −$18 → −$18,000,000.</p></li>
+</ul>
+<p>What moves the mark before expiry:</p>
+<ul>
+<li><p><em>Flat price</em>: your delta turns positive once futures push through ~$76; above ~$84 you’re effectively flat (capped).</p></li>
+<li><p><em>Implied vol</em>: long the call spread (long vega) but short the put (short vega). Net vega is often slightly short near the money, so a vol spike with price unchanged can mark against you.</p></li>
+<li><p><em>Carry/curve</em>: none in this outright options structure; if you instead used CSOs (e.g., long a Jan–Mar call) your P&amp;L would hinge on the spread and its carry.</p></li>
+<li><p><em>Basis</em>: none here; if you paired a WTI-Houston basis leg with the call spread, you would add location risk by choice.</p></li>
+</ul>
+<p>Risk controls:<br />
+Cap the left-tail by replacing the short put with a put spread (sell $68 / buy $60). You’ll pay some premium but convert the worst case from ‘unlimited down to zero’ into a fixed dollar amount. If you want pure curve exposure instead of flat price, rotate the view into a long CSO (e.g., call on M1–M2) so the position responds to storage tightness rather than outright headlines.</p>
+<p><strong>Worked example: expressing a view on the shape of the curve</strong></p>
+<p>Cushing stocks have been drawing for several weeks and a major pipeline out of the hub is running hard. Exports are strong, Gulf Coast differentials are firm, and nearby refinery runs look steady. You think the front of the curve will tighten further (i.e., nearby WTI gets richer vs. the next month).</p>
+<p>Right now, the M1–M2 spread is +$0.20/bbl (small backwardation). You expect it to reach +$0.70/bbl before the front month expires.</p>
+<p>Trade (what you put on):</p>
+<p>Buy the M1–M2 calendar spread using the exchange’s spread instrument (<em>do not</em> leg the outrights):</p>
+<ul>
+<li><p>long WTI M1</p></li>
+<li><p>short WTI M2</p></li>
+</ul>
+<p>1 spread = long 1 front-month future and short 1 next-month future.<br />
+Tick value: 1¢/bbl move in the spread = $10 per spread.</p>
+<p>Assume you buy 300 spreads at +$0.20 with ~28 days between the two expiries.</p>
+<p>P&amp;L drivers:</p>
+<ol type="1">
+<li><p><em>Shape move</em> (what you’re really trading):<br />
+If the spread goes from +$0.20 → +$0.70, that’s a +50¢ move.<br />
+Per 1¢, 300 spreads earn $10 × 300 = $3,000.<br />
+For 50¢: 50 × $3,000 = +$150,000.</p></li>
+<li><p><em>Carry</em> (the drift you get just from time passing):<br />
+In backwardation, a long spread has a tailwind.<br />
+Approximate daily carry ≈ current spread ÷ days between expiries.<br />
+At entry: +$0.20 ÷ 28 ≈ +0.71¢/day ≈ +$7.10 per spread per day.<br />
+For 300 spreads: +$2,130/day.<br />
+Hold 10 days with the spread hovering near +$0.20–0.30 and you pick up roughly +$21,000 from carry alone. (As the spread level changes and days roll off, the carry number changes too; this is a back-of-envelope.)</p></li>
+<li><p>Execution friction<br />
+Assume you pay 1 tick in and 1 tick out.<br />
+That’s 2¢ total × $10 × 300 = $6,000 in slippage (plus commissions).</p></li>
+</ol>
+<p>If target is hit in ~10 days:<br />
+Shape +$150,000 + Carry +$21,000 − Friction $6,000 ≈ +$165,000.</p>
+<p>Risk picture (what can go wrong):</p>
+<ul>
+<li><p><em>Fundamental reversal</em>: A surprise Cushing build or a pipeline hiccup loosens the hub. If the spread breaks from +0.20 to −0.20 (−40¢), P&amp;L on 300 spreads is −$120,000, and once you’re in contango the carry turns into a leak (roughly −1¢/day or −$0.30 with 30 days between months).</p></li>
+<li><p><em>Delivery dynamics</em>: As the spot month approaches, squeezes or sudden inventory swings can make the front spread jumpy. Have a calendar for rolls/first-notice and avoid getting trapped near delivery.</p></li>
+<li><p><em>Liquidity timing</em>: Off-hours/implied depth can evaporate on headlines; use limits and trade during thicker U.S. sessions (or use blocks) to control slippage.</p></li>
+</ul>
+<p>How to manage it:</p>
+<p>Define a time stop (e.g., If we haven’t seen firming by next week’s EIA report, cut exposure) and a level stop (e.g., −15¢ from entry). If you want to cap tail risk, convert part of the risk to options:</p>
+<ul>
+<li><p>CSO alternative (calendar-spread option): Buy a call on M1–M2 with a strike near +$0.20. You pay a premium, but your downside is limited to that premium while you still participate if the spread richens. Liquidity is best in the front pairs.</p></li>
+</ul>
+<p>Why this is a curve trade (and not an outright view):</p>
+<p>You’re not betting on crude’s flat price. You’re betting that nearby WTI becomes scarcer relative to the next month. Your P&amp;L splits cleanly into:</p>
+<ul>
+<li><p>Shape change (the spread level you forecast),</p></li>
+<li><p>Carry (tailwind/headwind from the curve while you wait),</p></li>
+<li><p>Friction (bid–ask, impact, fees).</p></li>
+</ul>
+<p>Get the first one roughly right, let the second help you (don’t fight carry unless you have to), and keep the third small with good execution.</p>
+<p><strong>Worked example: WTI Houston vs Cushing basis long</strong></p>
+<p>Gulf Coast exports are running hot, Brent–WTI has widened, and Houston dock space is tight. Cushing inventories are stable to drawing, but barrels at the coast are pricing richer than inland barrels. You think the Houston premium to Cushing will increase as more light-sweet moves to water.</p>
+<p><em>Set-up (what you trade):</em><br />
+Use the listed WTI Houston vs WTI Cushing basis future for the same delivery month, or replicate it by going long the financially settled WTI Houston contract and short the standard WTI (Cushing) future in equal size. The spread quotes the price difference Houston minus Cushing in $/bbl. Assume 1 contract ≈ 1,000 barrels and a 1¢/bbl move ≈ $10 per spread.</p>
+<p><em>Entry</em>:<br />
+Current Houston–Cushing basis: +$1.20/bbl. You buy 250 spreads at +$1.20, 25 days before the Houston leg’s pricing window. You are not making a flat-price call on crude. You are betting that coastal barrels become more valuable relative to Cushing barrels, so the basis widens (e.g., tighter docks, strong exports, or a local Cushing loosening).</p>
+<p>P&amp;L mechanics</p>
+<ol type="1">
+<li><p><em>Shape move</em> (the core thesis)<br />
+If basis widens from +$1.20 to +$2.00, that is +$0.80/bbl.<br />
+Per spread: $0.80 × 1,000 = $800.<br />
+For 250 spreads: $800 × 250 = +$200,000.</p></li>
+<li><p><em>‘Carry’ and convergence</em><br />
+Unlike a calendar spread, there is no simple daily carry formula. Basis tends to converge toward the price assessment used for settlement during the pricing window. If physical indications strengthen into that window, marks usually follow; if logistics ease or exports slow, the basis can sag even if outright WTI rallies.</p></li>
+<li><p><em>Friction</em><br />
+Assume 1 tick in and 1 tick out (2¢ total). 2¢ × $10 × 250 = $5,000 in slippage, plus commissions.</p></li>
+</ol>
+<p><em>Risk map</em> (what can go wrong)</p>
+<ul>
+<li><p>Brent–WTI narrows or export pull fades. If foreign demand cools or freight tightens, coastal strength can evaporate.</p></li>
+<li><p>Pipeline/terminal changes. A new pipe to Houston, reversal, or outage at Cushing can shift barrels and flip the sign. Linefill changes can show up as noisy stock moves and whipsaw spreads.</p></li>
+<li><p>Refinery outages on the Gulf Coast. Lost local demand can cheapen Houston versus Cushing.</p></li>
+<li><p>Methodology and timing. Basis futures settle to specific price assessments over defined windows; unexpected assessment prints or thin windows can create settlement surprises.</p></li>
+<li><p>Liquidity and leg risk. If you replicate with separate legs rather than a listed spread, a fast market can leave you partially filled on one side.</p></li>
+</ul>
+<p><em>Sizing and monitoring</em><br />
+Suppose recent daily basis volatility is ~6¢/bbl. One-day 1σ P&amp;L on 250 spreads ≈ 6¢ × $10 × 250 = $15,000. Size so that a 3–4σ day doesn’t force you out. Track Houston physical indicators (dock loadings, arb economics to Brent, refinery runs), Cushing stocks, and pipeline nominations. If the basis fails to firm after the next EIA stocks report and export fixtures soften, consider reducing.</p>
+<p><em>Variations</em></p>
+<ul>
+<li><p>Bearish view: short the same basis spread (sell Houston/buy Cushing) if you expect exports to slow, a Gulf Coast outage, or a Cushing draw tightening the hub.</p></li>
+<li><p>Triangle trades: if you think the driver is really Brent’s behavior, pair Brent–WTI and WTI Houston–Cushing to isolate the leg you care about.</p></li>
+<li><p>Optionized proxy: if listed basis options are illiquid, you can approximate a long-basis view with a risk-reversal on the legs (e.g., call on Houston leg, put on Cushing leg), accepting some basis/vol mismatch.</p></li>
+</ul>
+<p><em>Exit logic</em><br />
+Target a widening to +$2.00 or exit on a break back through +$0.90 (level stop) or after a time stop if the basis hasn’t firmed by the settlement window. Execute via the listed spread to avoid legging and prefer core U.S. hours or blocks for size to keep slippage controlled.</p>
+<p><em>Why this example matters</em><br />
+Location is a first-class risk in crude. The same macro tape can produce very different outcomes inland vs coast. Trading Houston–Cushing lets you express that view directly, with P&amp;L driven by the relative value of barrels where they clear: in tanks at Cushing or on a ship at the Gulf.</p>
+<h3 id="what-to-watch-day-to-day"><strong>5.7 What to watch day-to-day</strong></h3>
+<ul>
+<li><p>Cushing inventories and linefill (what’s in the piplelines): the best leading tell for front spreads.</p></li>
+<li><p>Gulf Coast signals: export loadings, Houston/Midland differentials, refinery utilization.</p></li>
+<li><p>Brent–WTI behavior around OPEC+ events and macro shocks.</p></li>
+<li><p>Term-structure carry on any spread you hold; know if you have a tailwind or a leak.</p></li>
+<li><p>Options surface: where skew is richest, which expiries carry the premium, and whether you’re paying for risk that has already been priced.</p></li>
+</ul>
+<p>Bottom line: WTI gives you four clean betting arenas – flat price, curve, location, and optionality. Pick the instrument that matches your thesis, know the carry you’re living with, and size to the volatility regime you’re in.</p></article><nav class="pager"><a class="prev" href="section-04.html"><span class="dir">← Previous</span><span class="ttl">Seasonality</span></a><a class="next" href="section-06.html"><span class="dir">Next →</span><span class="ttl">Refined products</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

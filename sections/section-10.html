@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 10: Spreads and Structures · The Desk Manual</title>
+<meta name="description" content="Time, location, quality and processing spreads — and when a spread is truly relative value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link active" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Toolkit</div><div class="num">Section 10</div><h1>Spreads and Structures</h1></div></header><article class="doc"><p>Before you trade any spread, decide what question you’re asking the market. Do you care about time (one month versus another), place (one hub versus another), grade (light versus heavy), or processing (products versus crude, power versus gas)? Spreads are simply the tools that let you ask those questions cleanly.</p>
+<p><em>Time spreads: how the curve moves:</em><br />
+A calendar spread compares two delivery months of the same contract (for example, WTI M1 minus M2). You are not betting on crude’s overall level; you are asking whether the nearby month will become scarcer or looser relative to the next month. Because the two months are highly related, this trade is usually calmer than an outright future and its day-to-day drift is driven by carry: in backwardation a long M1–M2 tends to gain a little each day; in contango it tends to bleed a little.</p>
+<p>Once you understand a single pair, you can talk about shape. A butterfly combines three months (+1, −2, +1 in equal size) and asks whether the middle month will get rich or cheap relative to its neighbors. A condor extends that idea to four months (+1, −1, −1, +1). Butterflies and condors largely cancel out simple parallel moves of the curve and focus on shape changes: steepening, flattening, or kinks around a maintenance or storage window.</p>
+<p><em>Location spreads: the value of where a barrel clears:</em><br />
+A location spread prices the same commodity at two places. WTI Houston minus WTI Cushing is the classic U.S. example. You are asking whether coastal barrels will be worth more or less than inland barrels as pipelines, storage, exports, and refinery runs change. The drivers are physical: pipeline outages, export economics versus Brent, dock congestion, and regional inventories.</p>
+<p><em>Quality spreads: light versus heavy, sweet versus sour</em>:<br />
+Some refineries prefer light-sweet crude; others run heavier, sour grades. Quality spreads (for example, WTI versus Western Canadian Select; Brent versus Dubai) measure how that preference changes with product margins and refinery maintenance. When diesel cracks are strong and heavy-sour discounts narrow, the quality spread will tell you.</p>
+<p><em>Processing spreads: turning raw fuel into usable energy</em>:<br />
+A crack spread is products versus crude (gasoline or diesel over WTI) and tracks refining margin. A spark spread is power versus natural gas in a heat-rate ratio and tracks a gas plant’s gross margin. A dark spread is power versus coal (plus, where relevant, an emissions adder). These are business model trades. You are asking whether the output price will move more than the input price.</p>
+<p><em>When a spread is truly relative value—and when it isn’t:</em><br />
+A spread behaves like a clean relative-value trade when the two legs share most of the same broad forces. A WTI M1–M2 long during steady macro is mostly about storage at Cushing. It stops being clean when one leg is hit by a unique shock (a refinery outage that only affects the front, a sudden export surge that only affects the coast). Likewise, a 3:2:1 crack is refining margin until crude rallies far more than products, in which case you’ve taken hidden outright risk. The test is simple: list the main drivers of each leg. If the list is nearly the same, you have a relative-value trade. If it isn’t, you are running a disguised outright.</p>
+<p><strong>Worked example: building and managing a WTI calendar spread</strong></p>
+<p><em>Set-up and intent:</em><br />
+You think nearby barrels at Cushing will tighten relative to next month as stocks keep drawing. The M1–M2 spread is +$0.20/bbl (small backwardation). You aim for +$0.70.</p>
+<p><em>Constructing the trade:</em><br />
+Buy the listed M1–M2 spread (do not leg two outrights). One cent in the spread is $10 per spread (1,000 barrels × $0.01). You buy 300 spreads at +$0.20 with 28 days between the two expiries.</p>
+<p>What moves your P&amp;L</p>
+<ol type="1">
+<li><p><em>Shape change</em>. If the spread rises from +$0.20 to +$0.70, that +$0.50 move is +$50,000 per 100 spreads, or +$150,000 per 300 spreads.</p></li>
+<li><p><em>Carry</em>. Daily carry is roughly current spread ÷ days between expiries. At +$0.20 with 28 days, the drift is about +0.71¢/day, or +$7.10 per spread per day. For 300 spreads, about +$2,130 per day while the level holds. In backwardation this tailwind helps you; in contango it hurts you.</p></li>
+<li><p><em>Friction</em>. If you pay one tick in and one tick out (2¢ total), that is 2 × $10 × 300 = $6,000 plus commissions.</p></li>
+</ol>
+<p><em>Risk management in plain steps</em>:</p>
+<ul>
+<li><p>Define a level stop and a time stop. For example, exit if the spread breaks back below zero, or cut the size if EIA shows two consecutive stock builds and nothing else supports the view.</p></li>
+<li><p>Know the delivery calendar. Liquidity and volatility jump as the spot month enters its delivery window; many desks roll earlier to avoid a squeeze.</p></li>
+<li><p>Trade during thick hours or use blocks. Off-hours, implied quotes can disappear and slippage grows.</p></li>
+</ul>
+<p><em>Options on spreads (CSOs):</em></p>
+<p>A calendar-spread option is simply an option whose underlying is the calendar spread (for example, an M1–M2 call pays off if M1–M2 rises). Exchanges list them on popular pairs in crude, products, and gas.</p>
+<p>Two margin styles exist. In premium-style, you pay the option premium upfront (price × 1,000 for oil) and that is your maximum loss. In futures-style, there is no upfront premium; the option is marked to market daily, and you post margin like a small futures position. Energy CSOs are commonly margined on a futures-style basis, but you should always check the current exchange spec before you trade.</p>
+<p>Think about the option’s sensitivity to the spread first, then translate to the two months.</p>
+<ul>
+<li><p>A CSO call with a 0.50 delta will gain about half a cent for each 1-cent rise in the spread. If you want the effect on the outrights, just apply +delta to the front and −delta to the back (a 0.50-delta call behaves like +0.50 of the front month and −0.50 of the next).</p></li>
+<li><p>CSO vega is tied to uncertainty in the relative move of the two months. Anything that makes the months wiggle more against each other such as inventory surprises in the prompt, delivery frictions, or correlation shifts, tends to lift spread volatility and help long-vega positions.</p></li>
+<li><p>Like any option, time decay hurts the buyer. In backwardation, theta is partly offset by the fact the underlying spread may drift upward via carry; the opposite is true in contango.</p></li>
+<li><p>Near the strike and into expiry, small changes in the spread can change delta quickly. That is useful if you are trading around a storage report or a roll period.</p></li>
+</ul>
+<p><em>An illustrative CSO ticket</em>:<br />
+Suppose M1–M2 is +$0.20 and you buy a one-month call struck at +$0.20. Price is $0.06/bbl (illustrative); delta is 0.45; vega is 0.12 per 1-vol-point; theta is −0.002 per day (all expressed in $/bbl terms).</p>
+<ul>
+<li><p>If the spread lifts 10¢ the next day, option value rises roughly 0.10 × 0.45 = 4.5¢/bbl, before any vol or theta effects.</p></li>
+<li><p>If implied vol rises 3 points because the prompt gets jumpy, add about 3 × 0.12 = 0.36¢/bbl.</p></li>
+<li><p>Multiply cents by 1,000 and by your number of options to see dollars. Exact Greeks come from your screen or model; these numbers are only to show how to think about it.</p></li>
+</ul>
+<p><em>When a CSO beats the future</em>:<br />
+Use the CSO when you want defined downside or when you expect noisy headlines that could stop you out of a tight futures spread. Use the future when you want to harvest carry and think the story will grind your way rather than gap there.</p>
+<p><em>A quick checklist before you click:</em></p>
+<ul>
+<li><p>Am I trading time, place, grade, or processing, and do my instruments line up with that thesis?</p></li>
+<li><p>What is my embedded carry, tailwind or slow leak?</p></li>
+<li><p>Is this truly a relative-value idea, or do I still have hidden outright exposure?</p></li>
+<li><p>For options: what is my delta to each leg, and do I actually want that exposure?</p></li>
+<li><p>What are the specific operational dates that could change liquidity or behavior (storage reports, roll windows, maintenance, delivery periods)?</p></li>
+</ul>
+<p>If you can answer those questions in plain language, you are set up to use spreads and structures the way professionals do: to isolate the thing you care about, keep unwanted risk small, and let the market tell you where the next dollar of P&amp;L should come from.</p></article><nav class="pager"><a class="prev" href="section-09.html"><span class="dir">← Previous</span><span class="ttl">U.S. power</span></a><a class="next" href="section-11.html"><span class="dir">Next →</span><span class="ttl">Options on futures</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

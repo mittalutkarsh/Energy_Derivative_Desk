@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 9: U.S. Power (financially settled) and generation spreads · The Desk Manual</title>
+<meta name="description" content="Financially-settled power hubs, LMP, shapes, and the spark / heat-rate spread.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link active" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Markets</div><div class="num">Section 9</div><h1>U.S. Power (financially settled) and generation spreads</h1></div></header><article class="doc"><p>Power futures let you trade prices at the big regional grids (ISOs) without handling physical electricity. The common hubs are PJM (Mid-Atlantic), ERCOT (Texas), MISO (Midwest), SPP (Central), NYISO, and CAISO. Contracts are financially settled: at expiry you are paid (or pay) the difference between your trade price and the hub’s published average price for the hours covered by the contract.</p>
+<p>Each ISO prices electricity at thousands of grid points every hour. The price at a point is the locational marginal price, or LMP. It’s the cost to serve one more MWh there and it has three parts:</p>
+<ul>
+<li><p><em>Energy:</em> the cost of the next megawatt of generation.</p></li>
+<li><p><em>Congestion:</em> extra cost when transmission lines are full and power must be re-routed.</p></li>
+<li><p><em>Losses</em>: the small cost of energy lost moving across lines.</p></li>
+</ul>
+<p>Hub futures settle to an average LMP for that hub (a defined group of points), not a single plant or city.</p>
+<p>Power pricing depends on the hour of day, so futures are sold in shapes:</p>
+<ul>
+<li><p>5×16 (on-peak): weekdays, 16 daytime/evening hours.</p></li>
+<li><p>2×16 (off-peak): nights and weekends.</p></li>
+<li><p>7×24: all hours.</p></li>
+</ul>
+<p>A standard contract size is 5 MW. Notional = size × hours × price.<br />
+<em>Example:</em> July on-peak might have ~320 hours. One 5 MW July 5×16 contract covers about 5 × 320 = 1,600 MWh. A $1/MWh move is therefore ~$1,600 per contract for that month.Electricity is effectively non-storable; supply must equal demand every moment. That means:</p>
+<ul>
+<li><p>Weather and outages can move prices sharply, even for a single hour.</p></li>
+<li><p>Transmission bottlenecks create big regional differences (congestion).</p></li>
+<li><p>Prices can be negative when inflexible plants or strong renewables oversupply the system.</p></li>
+</ul>
+<p>Over a typical day, demand is lowest overnight, rises through the morning and afternoon, and usually peaks in the late afternoon or early evening. On very hot days that peak often arrives later as air-conditioning runs into the evening. Across the year, many regions see their biggest loads in summer heat waves, while colder northern grids can post their highest peaks in winter when heating demand surges. Spring and fall are usually calmer shoulder seasons with gentler loads, unless a major generator trips or transmission lines are constrained, in which case prices can still jump.</p>
+<p>A gas plant’s gross margin per MWh is roughly:<br />
+spark spread = power price ($/MWh) − heat rate (MMBtu/MWh) × gas price ($/MMBtu) − variable O&amp;M.</p>
+<p>The only new idea you need is heat rate. Heat rate tells you how much gas a plant burns to make one megawatt-hour (MWh) of electricity. It’s measured in MMBtu per MWh. Lower is better, just like a car that gets more miles per gallon. A modern combined-cycle plant might need about 7 to 8 MMBtu to make 1 MWh; an older simple-cycle unit might need 9 to 11. So, a long heat-rate (or long spark) trade is simply long power and short gas in a ratio that matches a target heat rate, so your P&amp;L tracks power outperforming gas.</p>
+<p><strong>A fully worked example: long spark-spread (long heat rate) in PJM</strong></p>
+<p><em>Scenario:</em><br />
+Early June. Forecasts show a two-week heat dome across PJM. You think on-peak power will rise faster than gas. You don’t want a pure power or gas bet, you want the relative move.</p>
+<p><em>Step 1: choose shape and size</em><br />
+Trade July PJM West 5×16 for 25 MW (five 5-MW contracts). Assume July has 320 on-peak hours.<br />
+MWh covered = 25 × 320 = 8,000 MWh.</p>
+<p><em>Step 2: set a target heat rate and size the gas leg</em><br />
+Pick 7.5 MMBtu/MWh (combined-cycle style).<br />
+Fuel needed = 7.5 × 8,000 = 60,000 MMBtu.<br />
+One Henry Hub gas future = 10,000 MMBtu, so short 6 gas contracts.</p>
+<p><em>Step 3: entry prices (illustrative)</em><br />
+PJM West July 5×16 = $30/MWh.<br />
+Henry Hub July gas = $2.50/MMBtu.</p>
+<p>Implied initial spark = 30 − 7.5×2.50 = $11.25/MWh (ignoring small variable O&amp;M for trading).</p>
+<p><em>Step 4: P&amp;L math that you can reuse</em><br />
+Each $1/MWh move in power changes P&amp;L by 8,000 × $1 = $8,000.<br />
+Each $0.10/MMBtu move up in gas changes P&amp;L by −(7.5 × 8,000 × $0.10) = −$6,000.<br />
+So Delta sheet: +$8,000 per $1 in power, −$6,000 per $0.10 in gas.</p>
+<p><em>Scenarios:</em><br />
+A) Hot and tight: power +$5 to $35; gas +$0.10 to $2.60 → P&amp;L ≈ +$40,000 − $6,000 = +$34,000.<br />
+B) Mild: power −$5 to $25; gas −$0.20 to $2.30 → P&amp;L ≈ −$40,000 + $12,000 = −$28,000.<br />
+C) Gas-led rally: power +$2; gas +$0.50 → P&amp;L ≈ +$16,000 − $30,000 = −$14,000.</p>
+<p>You win when load and congestion lift hub power more than fuel costs rise. You lose when gas rallies faster than power or when the heat fizzles and on-peak prices soften.  We used Henry Hub for simplicity. Many power hubs burn gas priced at a regional index (e.g., TCO Pool or Dominion South for parts of PJM; Houston Ship Channel for ERCOT; SoCal Border for CAISO). If regional gas tends to behave differently from Henry Hub, consider using that regional future or basis (where listed) to reduce basis risk between the legs.</p>
+<p><em>Variations</em>:</p>
+<ul>
+<li><p><em>Curve view</em>: long near-month on-peak vs short next month when you expect a short heat wave rather than a season-long theme.</p></li>
+<li><p><em>Location view</em>: PJM West vs AEP-Dayton, or ERCOT North vs Houston, when transmission constraints are the story.</p></li>
+<li><p><em>Optionized spark</em>: replace some power with on-peak call options or use listed heat-rate futures/options if available, to bound downside during volatile weather windows.</p></li>
+</ul>
+<p><em>Execution and risk checklist:</em></p>
+<ul>
+<li><p>Trade during ISO core hours; implied depth can vanish at night. Blocks can help for size.</p></li>
+<li><p>Match the shape to your thesis. If your view is about hot afternoons, use 5×16, not 7×24.</p></li>
+<li><p>Track the same dials the ISO watches: load forecasts, unit outages, transmission outages, and market notices.</p></li>
+<li><p>Watch fuel too: regional gas basis, compressor outages, LNG headlines.</p></li>
+<li><p>Know settlement math: these are monthly averages of daily/hourly prices, your P&amp;L reflects the whole month’s hours, not just a single spike.</p></li>
+</ul>
+<p><em>Quick recap to anchor the intuition</em>:</p>
+<ul>
+<li><p>LMP = energy + congestion + losses; hub futures cash-settle to that math.</p></li>
+<li><p>Notional is hours × MW; a $1/MWh move can be a big dollar number once you multiply by hours.</p></li>
+<li><p>Spark spread = power minus fuel in a heat-rate ratio; long heat-rate means you think power will outperform gas.</p></li>
+<li><p>Weather and constraints drive the tape; choose instruments (shape, hub, gas index) that map cleanly to your story.</p></li>
+</ul></article><nav class="pager"><a class="prev" href="section-08.html"><span class="dir">← Previous</span><span class="ttl">NGLs & biofuels</span></a><a class="next" href="section-10.html"><span class="dir">Next →</span><span class="ttl">Spreads & structures</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

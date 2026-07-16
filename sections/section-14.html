@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 14: Risk management, sizing, and liquidity · The Desk Manual</title>
+<meta name="description" content="Margin, liquidity, concentration, VaR vs stress, and sizing a 3:2:1 crack to a VaR budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link active" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Programs & risk</div><div class="num">Section 14</div><h1>Risk management, sizing, and liquidity</h1></div></header><article class="doc"><p>You can have the right view and still lose money if you size it wrong, run out of cash during a swing, or try to move too much in a thin part of the curve. This section lays out the moving parts, margin, liquidity, concentration/gap risk, VaR vs. stress, and then walks through a worked example that sizes a 3:2:1 crack trade to a 1% daily VaR.</p>
+<p><strong>Margin, marks, and cash</strong></p>
+<p>When you trade futures (and most futures-style options) you face three kinds of cash calls:</p>
+<ul>
+<li><p>Initial margin: the deposit your FCM/exchange requires to open the position.</p></li>
+<li><p>Maintenance margin: the minimum you must keep; if equity dips below this line you get a margin call to top up to initial.</p></li>
+<li><p>Variation margin: the daily mark, profits credited, losses debited, based on settlement.</p></li>
+</ul>
+<p>Two rules of thumb keep you out of trouble:</p>
+<ol type="1">
+<li><p>Keep enough cash to survive several bad days in a row (see VaR below) plus slippage/fees.</p></li>
+<li><p>Treat margin as a <em>floor</em>, not your working capital. Your real runway is free cash after margin.</p></li>
+</ol>
+<p><strong>Mapping liquidity across the strip</strong></p>
+<p>Energy liquidity is not uniform.</p>
+<ul>
+<li><p>Depth and bid/ask are thickest in the front few months and around settlement.</p></li>
+<li><p>Liquidity thins as you move out the strip, across the Atlantic/Asian time zones, and in some cross-commodity pairs (e.g., ULSD options).</p></li>
+<li><p>Use listed spread instruments (calendar or location spreads) instead of legging: you get matching engine protection and implied quotes.</p></li>
+</ul>
+<p>Make yourself a simple map: for each contract/month you trade, track average daily volume, displayed depth at 1–3 ticks, and typical slippage for your clip size in core hours. That map is your position-size speed limit.</p>
+<p><strong>Concentration, gap risk, and correlation breaks</strong></p>
+<p>Three risks bite hardest when things change fast:</p>
+<ul>
+<li><p>Concentration: too many bets that rhyme (e.g., long RBOB cracks, long ULSD cracks, and long Houston basis) are the same theme in disguise. A refinery outage can hurt them all at once.</p></li>
+<li><p>Gap risk: weather model runs, DOE/EIA, OPEC, hurricane headlines, and pipeline bulletins can move markets between your hedges. Options (or smaller size) are the only real cure.</p></li>
+<li><p>Correlation breaks: in stress, legs that always offset can suddenly move together (correlations lurch toward 1). Don’t rely on yesterday’s covariance matrix to save you during a squeeze.</p></li>
+</ul>
+<p><strong>VaR vs. stress testing</strong></p>
+<ul>
+<li><p>Value-at-Risk (VaR) answers: <em>‘On a typical bad day, how much could I lose?’</em></p></li>
+<li><p>Stress tests answer: <em>‘What happens under ugly but plausible scenarios?’</em> (e.g., front WTI +$7 while products lag; or RBOB −6¢/gal on a Colonial restart). Build a handful of named scenarios and keep them on your ticket.</p></li>
+</ul>
+<p>Use both: size to VaR for day-to-day discipline and refuse sizes that blow you up in the stress set.</p>
+<p><strong>Worked example: sizing a multi-leg 3:2:1 crack to a 1% daily VaR, with a liquidity haircut</strong></p>
+<p><em>Objective</em>:<br />
+You want a long 3:2:1 refining-margin trade (long 2 RBOB + long 1 ULSD − short 3 WTI, same month). How many packages can you hold so that your 1% daily VaR is $100,000?</p>
+<p><em>Step 1: Put everything in the same units (per barrel), and add reasonable daily vol/correlation:</em><br />
+Illustrative, not gospel (use your own history):</p>
+<ul>
+<li><p>Daily σ(WTI) ≈ $1.50/bbl</p></li>
+<li><p>Daily σ(RBOB) ≈ 5¢/gal <strong>=</strong> $2.10/bbl</p></li>
+<li><p>Daily σ(ULSD) ≈ 3.5¢/gal <strong>=</strong> $1.47/bbl</p></li>
+<li><p>ρ(RBOB, WTI) ≈ 0.70; ρ(ULSD, WTI) ≈ 0.60; ρ(RBOB, ULSD) <strong>≈</strong> 80</p></li>
+</ul>
+<p>Each futures contract is 1,000 barrels (RBOB/ULSD contracts are 42,000 gallons ≈ 1,000 bbl).</p>
+<p>A single 3:2:1 package therefore has barrel weights:</p>
+<ul>
+<li><p>RBOB +2,000 bbl; ULSD +1,000 bbl; WTI −3,000 bbl.</p></li>
+</ul>
+<p><em>Step 2: Compute the package’s daily P&amp;L volatility:</em><br />
+Using the weights and the covariance matrix implied by σ and ρ:</p>
+<ul>
+<li><p>Portfolio σ (one package) ≈ $3,941/day.</p></li>
+<li><p>1% daily VaR ≈ 2.33 × 3,941 = $9,182 per package.</p></li>
+</ul>
+<p><em>Step 3: Size to the $100k VaR budget:</em><br />
+Packages = 100,000 ÷ 9,182 ≈ 10.9 → round down to 10 packages to leave room for slippage.<br />
+At 10 packages your 1% daily VaR is <strong>~</strong>$91,800.</p>
+<p><em>Step 4: Add a liquidity haircut for deferred months:</em><br />
+Suppose you want <strong>half</strong> the risk in M+7 where average depth is ~30% of the front. Impose a simple haircut:</p>
+<div class="formula"><span class="flabel">Liquidity haircut</span><span class="eq">Liquidity multiplier ≈ 1 / √(depth ratio) → 1 / √0.30 ≈ 1.83.</span></div>
+<p>Apply it to the <strong>half</strong> of the position in M+7: effective VaR rises from $45.9k to $84.1k (91,800 * .5 * 1.83) for that half. The combined VaR is now <strong>~</strong>$129.9k. To stay inside $100k, cut the package count to ~7–8.<br />
+(Any reasonable haircut method is fine; the key is to explicitly penalize thin months rather than pretend they trade like the front.)</p>
+<p><em>Step 5: Check cash and margin:</em><br />
+Sum the SPAN/portfolio margin for the three legs (your FCM will show offsets due to the short WTI). Then hold a cash buffer ≥ 2–3 × daily VaR on top of margin so a string of bad days doesn’t force you out. For our 8-package, hair-cut position: keep liquid cash of $200–300k beyond margin as a practical floor.</p>
+<p>(<strong>SPAN</strong> (Standard Portfolio Analysis of Risk) is the risk system most U.S. futures clearers use (CME’s in particular). It doesn’t margin each leg in isolation. Instead, it asks: <em>‘Under a set of big, but plausible shocks, what is the worst loss this whole portfolio could take over one day?’</em> It builds that by running your position through a grid of scenarios (futures up/down by a scanning amount, sometimes with product-specific twists; for options, plus vol shifts and time decay), then:</p>
+<ol type="1">
+<li><p>takes the worst scenario loss (called scanning risk),</p></li>
+<li><p>adds add-ons (calendar-spread charge, concentration/special charges),</p></li>
+<li><p>subtracts offsets/credits for correlated positions (e.g., long products vs short crude in a crack).</p></li>
+</ol>
+<p>Portfolio margin is just the general term for this risk-based, offsets-aware approach (as opposed to per-leg margin). SPAN is the most common implementation.)</p>
+<p><em>Step 6: Add stress tests before you click:</em><br />
+Examples, per package (scale to your size):</p>
+<ul>
+<li><p>Crude-led spike: WTI +$5 with products +2¢/gal → approx −$5,000 × 3 + $0.84×2,000 + $0.84×1,000 ≈ −$9–10k per package.</p></li>
+<li><p>Product shock: RBOB +10¢, ULSD <strong>+</strong>7¢, crude flat → approx +$0.10×$420×2 + $0.07×$420×1 ≈ +$1,260 per package.</p></li>
+<li><p>Curve surprise (roll week): front product spreads soften 3¢, crude +$2 → pressure the crack; trim or time-box if this is outside your thesis.</p></li>
+</ul>
+<p>(Do this with your own scenario set; the point is to refuse position sizes that fail the ugly but plausible test.)</p>
+<p><strong>Putting it together</strong></p>
+<ol type="1">
+<li><p>Translate to dollars. Convert cents/gal to $/bbl and contract notional so you know exactly what a one-tick move costs.</p></li>
+<li><p>Estimate σ and ρ from recent history that matches your regime; don’t use a calm year for hurricane season.</p></li>
+<li><p>Compute package VaR, then scale to your budget; haircut for thin months or off-hours execution.</p></li>
+<li><p>Plan the cash runway: margin + 2–3× daily VaR in free cash.</p></li>
+<li><p>Define event limits: smaller size or options around DOE, ECMWF flips, OPEC, hurricane windows.</p></li>
+<li><p>Watch concentration: don’t stack three versions of the same theme.</p></li>
+<li><p>Re-measure weekly: vol and correlations drift; your safe size today may be too big next Friday.</p></li>
+</ol>
+<p>If you size by risk (not by gut), price your liquidity honestly, and keep cash ahead of the tape, you’ll survive the noisy days and still be holding risk when your view finally pays.</p>
+<p><strong>Addendum</strong> </p>
+<p>For the curious, here is a hypothetical worked example of SPAN margin.  The numbers are hypothetical but the process reflects reality.</p>
+<p>Pick conservative one-day shock sizes (“scanning moves”):<br />
+(these are round numbers to demonstrate the method)</p>
+<ul>
+<li><p>WTI: $7/bbl</p></li>
+<li><p>RBOB: $0.20/gal = $8.40/bbl</p></li>
+<li><p>ULSD: $0.17/gal = $7.14/bbl</p></li>
+</ul>
+<p><em>Step 1: Compute per-contract risk at those shocks:</em></p>
+<ul>
+<li><p>1 WTI future: 1,000 bbl × $7 = $7,000</p></li>
+<li><p>1 RBOB future: 42,000 gal × $0.20 = $8,400</p></li>
+<li><p>1 ULSD future: 42,000 gal × $0.17 = $7,140</p></li>
+</ul>
+<p><em>Step 2: Worst-direction combination for this book:</em><br />
+The portfolio loses when crude rises and products fall (crack compresses).<br />
+Per package (2 RB + 1 HO − 3 CL):</p>
+<ul>
+<li><p>CL loss: 3 × $7,000 = $21,000</p></li>
+<li><p>RB loss: 2 × $8,400 = $16,800</p></li>
+<li><p>HO loss: 1 × $7,140 = $7,140</p></li>
+</ul>
+<p>Gross worst-case = $44,940 per package (this is akin to scanning risk before offsets).</p>
+<p><em>Step 3: Apply an inter-commodity offset (credit)</em>:<br />
+SPAN grants credits for correlated legs (tables specify a % and a cap). For a crack-like book, credits are substantial but not 100%. To be conservative without the official table, assume a 50% credit on the smaller of the crude-risk and products-risk buckets.</p>
+<ul>
+<li><p>Crude bucket (per package): $21,000</p></li>
+<li><p>Products bucket (per package): $16,800 + $7,140 = $23,940<br />
+Smaller bucket = $21,000 → 50% credit = $10,500</p></li>
+</ul>
+<p>Initial-margin approximation (per package):<br />
+Scanning loss − credit ≈ $44,940 − $10,500 = $34,440<br />
+Add a small buffer for other add-ons (calendar-spread charge is negligible here since all months are the same; still, round up): ~$35k per package.</p>
+<p>If you hold 8 packages (16 RB, 8 HO, −24 CL), this back-of-envelope says ~$280k initial margin. Your clearer’s figure will differ, sometimes lower if credits are richer, sometimes higher if scanning ranges are larger or if they add concentration charges.  You platform broker will provide the SPAN margin required. </p></article><nav class="pager"><a class="prev" href="section-13.html"><span class="dir">← Previous</span><span class="ttl">Corporate hedging</span></a><a class="next" href="section-15.html"><span class="dir">Next →</span><span class="ttl">Execution & rolls</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

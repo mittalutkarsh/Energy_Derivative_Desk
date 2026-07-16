@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 15: Implementation: execution, rolls, and the plumbing · The Desk Manual</title>
+<meta name="description" content="Contract selection, roll mechanics, algos and the plumbing that protects execution edge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<div class="topbar"><a class="tb-brand" href="../index.html"><span>Energy Derivatives</span>The Desk Manual</a><button class="hamb" aria-label="Open navigation">≡ Menu</button></div><div class="scrim"></div>
+<div class="shell">
+<nav class="sidebar">
+<a class="brand" href="../index.html">
+<span class="mark">Energy Derivatives</span>
+<span class="title">The Desk Manual</span>
+<span class="sub">U.S. futures &amp; options</span></a>
+<div class="nav-group"><div class="label">Start here</div>
+<a class="nav-link flagship" href="../index.html"><span class="n">▸</span><span>Strategy builder</span></a>
+<a class="nav-link" href="../how-to-use.html"><span class="n">?</span><span>How to use this</span></a>
+</div>
+<div class="nav-group"><div class="label">Foundations</div>
+<a class="nav-link" href="../sections/section-01.html"><span class="n">1</span><span>The energy landscape</span></a>
+<a class="nav-link" href="../sections/section-02.html"><span class="n">2</span><span>Contracts & microstructure</span></a>
+<a class="nav-link" href="../sections/section-03.html"><span class="n">3</span><span>Pricing & carry</span></a>
+<a class="nav-link" href="../sections/section-04.html"><span class="n">4</span><span>Seasonality</span></a>
+</div>
+<div class="nav-group"><div class="label">Markets</div>
+<a class="nav-link" href="../sections/section-05.html"><span class="n">5</span><span>Crude — WTI</span></a>
+<a class="nav-link" href="../sections/section-06.html"><span class="n">6</span><span>Refined products</span></a>
+<a class="nav-link" href="../sections/section-07.html"><span class="n">7</span><span>Natural gas — Henry Hub</span></a>
+<a class="nav-link" href="../sections/section-08.html"><span class="n">8</span><span>NGLs & biofuels</span></a>
+<a class="nav-link" href="../sections/section-09.html"><span class="n">9</span><span>U.S. power</span></a>
+</div>
+<div class="nav-group"><div class="label">Toolkit</div>
+<a class="nav-link" href="../sections/section-10.html"><span class="n">10</span><span>Spreads & structures</span></a>
+<a class="nav-link" href="../sections/section-11.html"><span class="n">11</span><span>Options on futures</span></a>
+<a class="nav-link" href="../sections/section-12.html"><span class="n">12</span><span>Strategy playbook</span></a>
+</div>
+<div class="nav-group"><div class="label">Programs & risk</div>
+<a class="nav-link" href="../sections/section-13.html"><span class="n">13</span><span>Corporate hedging</span></a>
+<a class="nav-link" href="../sections/section-14.html"><span class="n">14</span><span>Risk & sizing</span></a>
+<a class="nav-link active" href="../sections/section-15.html"><span class="n">15</span><span>Execution & rolls</span></a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-link" href="../sections/section-16.html"><span class="n">16</span><span>Case studies</span></a>
+<a class="nav-link" href="../sections/appendix-a.html"><span class="n">A</span><span>Contract specifications</span></a>
+<a class="nav-link" href="../sections/appendix-b.html"><span class="n">B</span><span>Glossary</span></a>
+</div>
+</nav>
+<main class="content">
+<header class="page-head"><div class="ridge"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><path d="M-10 300 C 80 280 150 240 210 180 C 270 120 330 90 410 70" fill="none" stroke="rgba(192,130,31,.55)" stroke-width="2"/><path d="M-10 330 C 80 320 150 300 210 260 C 270 220 330 200 410 170" fill="none" stroke="rgba(31,135,146,.45)" stroke-width="2"/><circle cx="210" cy="180" r="3.5" fill="#0B1A24" stroke="#C0821F" stroke-width="2"/></svg></div><div class="inner"><div class="crumb"><a href="../index.html">Strategy desk</a> &nbsp;/&nbsp; Programs & risk</div><div class="num">Section 15</div><h1>Implementation: execution, rolls, and the plumbing</h1></div></header><article class="doc"><p>Getting the market call right is only half the game. The rest is doing the boring things well: picking the right contract month, rolling it cleanly, getting filled without giving up edge, and keeping your data and P&amp;L reconciled so you can trust what you see. This section is the how.</p>
+<p><em>Contract selection: front versus deferred:</em><br />
+Trade the month that actually carries your idea. If your thesis is about near-term outages or inventory swings, the front one or two months are where that shows up, and where depth is best. If your view is seasonal (e.g., winter gas) or about refinery economics in a specific quarter, use the corresponding delivery month and accept thinner books. Deferred contracts reduce roll frequency but raise execution risk; check depth and spreads before committing size.</p>
+<p><em>Roll mechanics: what you are really doing</em><br />
+Rolling is simply exchanging one delivery month for another. You should treat it as a spread trade (M→M+1) rather than two separate trades. Anchor your rule to the exchange’s calendar (last trade dates, delivery windows) and make it repeatable so you can measure it.</p>
+<p>A robust roll playbook has three choices:</p>
+<ol type="1">
+<li><p><em>When to roll</em>. Define a window in business days before the spot month’s last trade/first notice date (e.g., five-session TWAP ending eight business days before last trade). This avoids delivery frictions and keeps you out of the squeeze.  You can watch CME’s Pace of the Roll, and roll with the crowd.</p></li>
+<li><p><em>How to execute</em>. Use the exchange’s calendar-spread order book (not legging two outrights). For users who must mark to settlement or track an index, Time-at-Settlement (TAS) orders can be appropriate; otherwise, use a limit-driven TWAP/POV algo in core hours.</p></li>
+<li><p><em>What you’ll benchmark</em>. Pick one: the mid-market at the time you clipped each slice, the day’s volume-weighted mid (VWAP-mid), or the official settle spread. Use the same benchmark every month.</p></li>
+</ol>
+<p><em>Bid-ask, depth, and routing</em>:<br />
+Energy screens show sizeable implied liquidity created by matching engines that combine outrights and spreads. It’s helpful until a leg gaps; then implied size disappears. Work in the dedicated spread book; size trades to fit on-screen depth; route during U.S. core hours and around the settle when books are thickest. If your order is big versus visible depth and you need certainty, arrange a block, just make sure you meet the exchange’s minimum size and reporting rules.</p>
+<p><em>Algos</em>:<br />
+TWAP (time-weighted average price) breaks your order into equal slices and drips them into the market over a set window. If you give it a two-hour window and ask for 20 slices, it will try to trade one slice about every six minutes. This is good when you want to be predictable and quiet and the market is reasonably liquid.</p>
+<p>POV (percent-of-volume) ties your pace to what everyone else is doing. If you set it to 12%, it aims to be roughly 12% of the tape: trading faster when volume is heavy, slower when it’s light. This is useful on newsy days when activity comes in bursts.</p>
+<p>Aggression caps keep the algo from chasing price or emptying the book. Two simple caps help a lot:</p>
+<ul>
+<li><p><em>Clip size cap:</em> keep each child order at or below the top-of-book size (or your average displayed depth in the spread book).</p></li>
+<li><p><em>Participation cap:</em> for POV, set a ceiling (e.g., 10–15% of volume) so you don’t become the market.</p></li>
+</ul>
+<p>Sweeping means you cross the spread and take out several levels at once (bids when selling, offers when buying), which moves price and raises your average cost. Cap aggression so the algo posts at or near the bid/offer and only crosses one tick when needed.</p>
+<p>On thin days, wide bid/ask, little depth, or lots of implied quotes that vanish, turn the algo off. Hand-work the order in the spread book with resting limits, match your clip size to visible depth, and be patient. If the book gets jumpy (vol spikes, headlines), pause rather than feed the whipsaw.</p>
+<p>Quick defaults that work well:</p>
+<ul>
+<li><p><em>TWAP:</em> 60–120 minutes, 10–20 slices, ‘post-only’ unless you’re within one tick of mid.</p></li>
+<li><p><em>POV:</em> 8–15% participation, max clip = top-of-book, cross at most one tick, auto-pause on sudden bid/ask widens.</p></li>
+</ul>
+<p>These small guardrails keep impact low and your roll/execution costs measurable and repeatable.</p></article><nav class="pager"><a class="prev" href="section-14.html"><span class="dir">← Previous</span><span class="ttl">Risk & sizing</span></a><a class="next" href="section-16.html"><span class="dir">Next →</span><span class="ttl">Case studies</span></a></nav><footer class="site-foot"><div class="inner"><span>A reading of <b>Derivatives Trading for the U.S. Energy Sector</b> — every figure and formula is drawn from that manual.</span><span class="fmono"><a href="../index.html">Strategy builder</a> · <a href="../how-to-use.html">How to use</a></span></div></footer></main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
